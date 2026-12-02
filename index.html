@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wysheid — African-inspired game studio. Creator of Starfall Crash and upcoming games. Mobile-first, dark-themed, lightweight.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Wysheid — Game Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Wysheid — Home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="6" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">Wysheid</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="games.html" class="nav-link">Games</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="nav-mobile" id="nav-menu" data-nav-menu role="navigation" aria-label="Mobile navigation">
+        <nav>
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="games.html" class="nav-link">Games</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" role="main">
+    <!-- Hero Section -->
+    <section class="hero section-lg" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-content animate-slide-up">
+          <span class="badge badge-status" style="margin-bottom: var(--space-md);">Wysheid Studio</span>
+          <h1 id="hero-title" class="hero-title">
+            Games with <span class="accent-text">Wysheid</span>
+          </h1>
+          <p class="hero-tagline">
+            African-inspired game studio creating browser-based experiences. 
+            Virtual credits. Real wonder.
+          </p>
+          <div class="hero-actions flex gap-md flex-wrap">
+            <a href="games/crash-game/demo/index.html" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Play Starfall Crash Demo
+            </a>
+            <a href="games.html" class="btn btn-secondary btn-lg">View All Games</a>
+          </div>
+        </div>
+
+        <!-- Featured Game Preview -->
+        <div class="hero-preview animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="card card-interactive featured-game" onclick="window.location.href='games/crash-game/demo/index.html'" style="cursor: pointer;">
+            <div class="featured-game-media">
+              <div class="placeholder-media" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" stroke="var(--accent)" stroke-width="2" stroke-dasharray="175" stroke-dashoffset="50"/>
+                  <path d="M32 12 L32 52 M12 32 L52 32" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="32" cy="32" r="10" fill="var(--accent)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="featured-game-info">
+              <span class="badge badge-live">Live Demo</span>
+              <h3 class="featured-game-title">Starfall Crash</h3>
+              <p class="featured-game-desc">Guide a falling star through the atmosphere — cash out before it burns up.</p>
+              <div class="featured-game-meta flex gap-md">
+                <span class="meta-item"><strong>Crash / Arcade</strong></span>
+                <span class="meta-item"><strong>97% RTP</strong></span>
+                <span class="meta-item"><strong>Virtual Credits</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Mission -->
+    <section class="mission section" aria-labelledby="mission-title">
+      <div class="container">
+        <header class="section-header text-center animate-fade-in">
+          <span class="badge badge-status" style="margin-bottom: var(--space-md);">Our Mission</span>
+          <h2 id="mission-title">Creating Games with <span class="accent-text">Wysheid</span></h2>
+        </header>
+        <div class="grid grid-3 gap-lg">
+          <article class="card mission-card animate-slide-up" style="animation-delay: 0.1s;">
+            <div class="mission-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>African-Inspired</h3>
+            <p>Rooted in Namibian landscapes, San star lore, and African creative traditions. Every game carries a piece of this heritage.</p>
+          </article>
+          <article class="card mission-card animate-slide-up" style="animation-delay: 0.2s;">
+            <div class="mission-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h3>Responsible Play</h3>
+            <p>Virtual credits only. No real money, no deposits, no withdrawals. Clear RTP disclosure. Built for entertainment, not exploitation.</p>
+          </article>
+          <article class="card mission-card animate-slide-up" style="animation-delay: 0.3s;">
+            <div class="mission-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>Lightweight & Accessible</h3>
+            <p>No frameworks. Vanilla HTML, CSS, JS. Works offline. Mobile-first. Optimized for low-data connections and older devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Preview -->
+    <section class="games-preview section" aria-labelledby="games-preview-title">
+      <div class="container">
+        <header class="section-header flex justify-between items-center">
+          <div>
+            <span class="badge badge-status" style="margin-bottom: var(--space-md);">Our Games</span>
+            <h2 id="games-preview-title">Games by <span class="accent-text">Wysheid</span></h2>
+          </div>
+          <a href="games.html" class="btn btn-ghost">View All</a>
+        </header>
+        <div class="grid grid-2" id="games-grid">
+          <!-- Games loaded from data/games.json via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / Contact -->
+    <section class="newsletter section-lg" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="card newsletter-card animate-slide-up" style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <div class="newsletter-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <h2 id="newsletter-title">Stay Updated</h2>
+          <p>Get notified about new games, demos, and studio updates. No spam, unsubscribe anytime.</p>
+          <form class="newsletter-form flex gap-sm flex-wrap justify-center" style="margin-top: var(--space-lg);">
+            <input type="email" class="input-field" placeholder="your@email.com" style="flex: 1; min-width: 200px;" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-note" style="margin-top: var(--space-md); font-size: 0.875rem;">By subscribing, you agree to our <a href="contact.html">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Wysheid — Home">
+            <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="6" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">Wysheid</span>
+          </a>
+          <p class="footer-tagline">Games with wisdom. African-inspired. Responsibly crafted.</p>
+          <div class="footer-social flex gap-md">
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.308 2.47-8.502-9.24-7.227-8.26h3.308l7.227 8.26-8.502-9.24 3.308-2.47 8.502 9.24 7.227 8.26h-3.308l-7.227-8.26 8.502 9.24-3.308 2.47 8.502-9.24-7.227 8.26z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.778-.693 1.205a17.2 17.2 0 0 0-5.06 0c-.252-.427-.484-.83-.694-1.205a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.678 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.057 19.9 19.9 0 0 0 5.994 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 1 .105-.041c.353-.06.712-.094 1.075-.094.364 0 .723.034 1.074.094a.076.076 0 0 1 .105.041c.36.636.773 1.228 1.225 1.994a.077.077 0 0 0 .084.028 19.839 19.839 0 0 0 6.001-3.03.077.077 0 0 0 .032-.054c.392-4.302-.429-8.677-1.384-13.177a.061.061 0 0 0-.031-.027zm-10.836 6.54a.071.071 0 0 1 .021-.048c1.33-.77 2.623-1.489 3.886-1.489 1.273 0 2.566.72 3.896 1.495a.072.072 0 0 1 .066.071c-.006 1.842-.328 3.083-1.407 3.883a.077.077 0 0 1-.098.026c-1.73-.75-3.506-1.696-5.36-1.696-1.844 0-3.62.946-5.35 1.696a.077.077 0 0 1-.099-.025c-1.08-.8-1.402-2.04-1.407-3.883a.071.071 0 0 1 .022-.047zm5.865-.42a.077.077 0 0 1 .055.025c.685.535 1.195 1.269 1.523 2.124a.072.072 0 0 1-.004.127c-.951.181-1.886.508-2.682.993a.077.077 0 0 1-.138-.07c.053-.345.213-.69.423-1.058a.073.073 0 0 1 .124-.056c.722-.256 1.46-.48 2.227-.835a.07.07 0 0 1 .079.007zM8.76 11.13a.077.077 0 0 1 .137.012c.31.27.703.58 1.177.858a.072.072 0 0 1-.004.127 12.298 12.298 0 0 1-1.282.917.077.077 0 0 1-.138-.07c-.04-.335-.127-.66-.271-.97a.073.073 0 0 1 .07-.106zm7.553-.07a.077.077 0 0 1 .067-.012c.574-.278 1.168-.538 1.816-.825a.072.072 0 0 1 .123.01c.12.12.243.24.37.358a.077.077 0 0 1 .006.128c-1.248.937-2.572 1.632-4.021 2.117a.077.077 0 0 1-.124-.074c.106-.384.29-.758.525-1.138a.073.073 0 0 1 .114-.085z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Games">
+          <h4>Games</h4>
+          <ul>
+            <li><a href="games/crash-game/index.html">Starfall Crash</a></li>
+            <li><a href="games/crash-game/demo/index.html">Play Demo</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><a href="mailto:hello@wysheid.games">hello@wysheid.games</a></p>
+          <p><a href="contact.html">Press & Partnerships</a></p>
+          <p><a href="contact.html">Player Support</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Wysheid. All rights reserved. Virtual credits only — no real money gambling.</p>
+        <div class="footer-links">
+          <a href="contact.html#privacy">Privacy Policy</a>
+          <a href="contact.html#terms">Terms of Service</a>
+          <a href="contact.html#responsible">Responsible Play</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Load games from data/games.json and render on homepage
+    async function loadGamesPreview() {
+      try {
+        const res = await fetch('data/games.json');
+        const games = await res.json();
+        const grid = document.getElementById('games-grid');
+        if (!grid) return;
+        
+        // Show up to 4 games on homepage
+        const previewGames = games.slice(0, 4);
+        
+        grid.innerHTML = previewGames.map(game => `
+          <article class="card card-interactive game-card animate-slide-up" onclick="window.location.href='${game.gamePagePath}'" tabindex="0" role="button" aria-label="View ${game.title}">
+            <div class="game-card-image">
+              <div class="placeholder-media" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="20" stroke="var(--accent)" stroke-width="2" stroke-dasharray="125" stroke-dashoffset="35"/>
+                  <path d="M24 8 L24 40 M8 24 L40 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="8" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <span class="badge badge-status" style="position: absolute; top: var(--space-md); left: var(--space-md);">${game.status}</span>
+            </div>
+            <div class="game-card-content">
+              <h3 class="game-card-title">${game.title}</h3>
+              <p class="game-card-pitch">${game.shortPitch}</p>
+              <div class="game-card-meta flex gap-md">
+                <span class="meta-item"><strong>${game.genre}</strong></span>
+                <span class="meta-item"><strong>${game.rtp}</strong></span>
+              </div>
+              <div class="game-card-actions flex gap-sm mt-md">
+                <a href="${game.demoPath}" class="btn btn-primary btn-sm btn-full">Play Demo</a>
+                <a href="${game.gamePagePath}" class="btn btn-secondary btn-sm btn-full">Details</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        console.error('Failed to load games:', err);
+      }
+    }
+
+    // Run on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadGamesPreview);
+    } else {
+      loadGamesPreview();
+    }
+  </script>
+</body>
+</html>

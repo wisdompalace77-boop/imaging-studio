@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice">
+  <!-- Sky gradient -->
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="30%" style="stop-color:#2d2d5e"/>
+      <stop offset="60%" style="stop-color:#e85d2a"/>
+      <stop offset="100%" style="stop-color:#ff8c42"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c0392b"/>
+      <stop offset="50%" style="stop-color:#e74c3c"/>
+      <stop offset="100%" style="stop-color:#ff6b35"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b2500"/>
+      <stop offset="50%" style="stop-color:#b83a1a"/>
+      <stop offset="100%" style="stop-color:#d4502a"/>
+    </linearGradient>
+    <linearGradient id="dune3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5d1a0d"/>
+      <stop offset="50%" style="stop-color:#8b2d1a"/>
+      <stop offset="100%" style="stop-color:#a04020"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fff8e7"/>
+      <stop offset="30%" style="stop-color:#ffd700"/>
+      <stop offset="70%" style="stop-color:#ff8c00"/>
+      <stop offset="100%" style="stop-color:#cc6600"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="2560" height="1440" fill="url(#sky)"/>
+
+  <!-- Sun -->
+  <circle cx="2000" cy="300" r="180" fill="url(#sun)" opacity="0.9"/>
+  <circle cx="2000" cy="300" r="220" fill="url(#sun)" opacity="0.3"/>
+
+  <!-- Distant mountains -->
+  <path d="M0,900 Q400,700 800,800 Q1200,650 1600,750 Q2000,600 2560,700 L2560,1000 L0,1000 Z" fill="#3d1a1a" opacity="0.6"/>
+
+  <!-- Back dune (darkest) -->
+  <path d="M0,1100 Q500,850 1000,950 Q1500,750 2000,900 Q2500,800 2560,950 L2560,1440 L0,1440 Z" fill="url(#dune3)"/>
+
+  <!-- Middle dune -->
+  <path d="M0,1200 Q600,900 1200,1050 Q1800,850 2560,1000 L2560,1440 L0,1440 Z" fill="url(#dune2)"/>
+
+  <!-- Front dune (brightest, catching sun) -->
+  <path d="M0,1300 Q800,1000 1600,1150 Q2400,950 2560,1100 L2560,1440 L0,1440 Z" fill="url(#dune1)"/>
+
+  <!-- Dune ridge highlights -->
+  <path d="M100,1150 Q600,950 1200,1050 Q1800,900 2560,1000" stroke="#ffaa66" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M200,1250 Q700,1050 1400,1150 Q2100,1000 2560,1100" stroke="#ffcc99" stroke-width="2" fill="none" opacity="0.4"/>
+
+  <!-- Camel thorn tree silhouette -->
+  <g transform="translate(400, 1050)">
+    <path d="M0,0 Q-10,-50 0,-100 Q10,-50 0,0" fill="#1a0d0a"/>
+    <path d="M0,-100 Q-30,-130 -10,-180 Q20,-160 10,-180 Q-20,-130 0,-100" fill="#1a0d0a"/>
+    <path d="M0,-100 Q30,-130 10,-180 Q-20,-160 -10,-180 Q20,-130 0,-100" fill="#1a0d0a"/>
+    <path d="M0,-100 Q-40,-150 -5,-200 Q30,-180 15,-200 Q-30,-150 0,-100" fill="#1a0d0a"/>
+  </g>
+
+  <!-- Small foreground rocks -->
+  <g fill="#2a1510">
+    <ellipse cx="200" cy="1350" rx="40" ry="15"/>
+    <ellipse cx="600" cy="1380" rx="30" ry="12"/>
+    <ellipse cx="1800" cy="1360" rx="50" ry="18"/>
+    <ellipse cx="2200" cy="1390" rx="35" ry="14"/>
+  </g>
+
+  <!-- Title text area (subtle) -->
+  <text x="1280" y="1350" font-family="system-ui, sans-serif" font-size="24" fill="#ffaa66" text-anchor="middle" opacity="0.3">SOSSUSVLEI DUNES • NAMIBIA</text>
+</svg>

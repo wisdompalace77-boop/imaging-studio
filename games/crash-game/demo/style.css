@@ -1,0 +1,905 @@
+/* Wysheid — Starfall Crash Demo Styles */
+/* Mobile-first, dark theme, African-inspired accents */
+
+:root {
+  /* Demo-specific colors */
+  --star-gold: #ffd700;
+  --star-orange: #ff8c00;
+  --star-red: #ff3333;
+  --star-white: #ffffff;
+  --star-glow: rgba(255, 215, 0, 0.6);
+  --trail-color: rgba(255, 215, 0, 0.4);
+  --crash-red: #ff2222;
+  --crash-glow: rgba(255, 34, 34, 0.6);
+  
+  /* Night sky colors */
+  --night-bg: #0d0d20;
+  --night-star: rgba(255,255,255,0.6);
+  --night-star-slow: rgba(255,255,255,0.4);
+  --graph-line: var(--accent);
+  --graph-glow: rgba(198,255,0,0.5);
+  
+  /* Effect colors */
+  --effect-shadow: 0 0 20px rgba(0,0,0,0.5);
+  --shake-intensity: 5px;
+  
+  /* Multiplier color thresholds */
+  --multiplier-low: var(--cool);
+  --multiplier-medium: var(--accent);
+  --multiplier-high: var(--danger);
+  --multiplier-very-high: #ff6b35;
+  
+  /* Layout */
+  --sidebar-width: 320px;
+  --multiplier-height: 300px;
+  --header-height: 64px;
+}
+
+/* Demo Header */
+.header-demo {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-demo .logo {
+  color: var(--accent);
+}
+
+/* Demo Game Section */
+.demo-game {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .demo-layout {
+    grid-template-columns: 1fr var(--sidebar-width);
+  }
+}
+
+/* Multiplier Display */
+.demo-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 250px;
+  background: var(--night-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* Game stage canvas - night sky with stars */
+#game-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Graph area above the canvas */
+#graph-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Glowing star on graph tip */
+#graph-star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, var(--star-white) 0%, var(--star-gold) 50%, var(--star-orange) 100%);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 8px var(--graph-glow));
+  pointer-events: none;
+}
+
+/• Slow background stars */
+.slow-star {
+  position: absolute;
+  width: 2px;
+  height = 2px;
+  background: var(--night-star);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: slowStarMove 20s linear infinite,
+             slowStarMove2 25s linear infinite,
+             slowStarMove3 30s linear infinite;
+}
+}
+
+.multiplier-display {
+  position: relative;
+  width: 100%;
+  height: var(--multiplier-height);
+  min-height: 250px;
+  background: radial-gradient(ellipse at center, var(--bg-elevated) 0%, var(--bg) 70%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.multiplier-display canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.multiplier-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.multiplier-value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-bg), 0 0 80px var(--accent-bg);
+  line-height: 1;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+.multiplier-value.rising {
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-bg), 0 0 80px var(--accent-bg);
+}
+
+.multiplier-value.crashed {
+  color: var(--danger);
+  text-shadow: 0 0 40px rgba(255, 71, 87, 0.3), 0 0 80px rgba(255, 71, 87, 0.2);
+}
+
+.multiplier-value.cashed-out {
+  color: var(--cool);
+  text-shadow: 0 0 40px rgba(0, 212, 170, 0.3), 0 0 80px rgba(0, 212, 170, 0.2);
+}
+
+.multiplier-status {
+  margin-top: var(--space-sm);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-align: center;
+  padding: 0 var(--space-lg);
+}
+
+/* Star Animation */
+.star-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, var(--star-white) 0%, var(--star-gold) 40%, var(--star-orange) 70%, transparent 100%);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 20px var(--star-glow)) drop-shadow(0 0 40px var(--star-glow));
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.star.visible {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.star.falling {
+  animation: starFall var(--fall-duration, 3s) linear forwards;
+}
+
+.star.cashing-out {
+  animation: starEscape 0.8s ease-out forwards;
+}
+
+.star.crashed {
+  animation: starCrash 0.5s ease-in forwards;
+}
+
+@keyframes starFall {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, calc(-50% + var(--fall-distance, 200px))) scale(1.5) rotate(720deg);
+    opacity: 1;
+  }
+}
+
+@keyframes starEscape {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -150%) scale(0.5) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes starCrash {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 1;
+    filter: drop-shadow(0 0 40px var(--crash-glow)) drop-shadow(0 0 80px var(--crash-glow));
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Star Trail */
+.star-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.trail-segment {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, var(--star-gold) 0%, var(--star-orange) 50%, transparent 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: trailFade 0.8s ease-out forwards;
+}
+
+@keyframes trailFade {
+  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--star-gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: particleBurst 1s ease-out forwards;
+}
+
+.particle.orange { background: var(--star-orange); }
+.particle.red { background: var(--star-red); }
+.particle.white { background: var(--star-white); }
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--px, 0), var(--py, 0)) scale(0);
+  }
+}
+
+/* Crash Effect */
+.crash-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.crash-effect.active {
+  opacity: 1;
+}
+
+.explosion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--crash-red) 0%, var(--star-orange) 40%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: explosionExpand 0.6s ease-out forwards;
+}
+
+@keyframes explosionExpand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* Demo Sidebar */
+.demo-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.demo-panel {
+  padding: var(--space-lg);
+}
+
+.demo-panel h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 0;
+}
+
+/* Balance Display */
+.balance-display {
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-subtle);
+  margin-bottom: var(--space-xs);
+}
+
+.balance-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1;
+}
+
+.balance-note {
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+  margin-top: var(--space-sm);
+}
+
+/* Bet Controls */
+.bet-controls .input-group {
+  margin-bottom: 0;
+}
+
+.bet-controls .flex.gap-sm {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.bet-controls .input-field {
+  flex: 1;
+  -moz-appearance: textfield;
+}
+
+.bet-controls .input-field::-webkit-outer-spin-button,
+.bet-controls .input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quick-bets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.quick-bet {
+  flex: 1;
+  min-width: 60px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.quick-bet:hover:not(:disabled) {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.quick-bet.active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#place-bet-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Cash Out Button */
+#cash-out-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+#cash-out-btn.pulse {
+  animation: cashOutPulse 1s ease-in-out infinite;
+}
+
+@keyframes cashOutPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--warm-bg); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+
+.cash-out-value {
+  margin-left: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-fast);
+}
+
+.cash-out-value.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Auto Cash Out */
+.auto-cashout-presets {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.auto-cashout-presets .btn {
+  flex: 1;
+}
+
+.input-suffix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+#auto-cashout {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1;
+}
+
+.stat-value.positive {
+  color: var(--cool);
+}
+
+.stat-value.negative {
+  color: var(--danger);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-subtle);
+  margin-top: var(--space-xs);
+}
+
+/* Round History */
+.demo-history {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.history-table-container {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.history-table th,
+.history-table td {
+  padding: var(--space-md);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-table th {
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  background: var(--bg-elevated);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.history-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.history-table tbody tr:hover {
+  background: var(--bg-elevated);
+}
+
+.history-table td:first-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.history-table .crashed-at {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.history-table .crashed-at.early {
+  color: var(--danger);
+}
+
+.history-table .crashed-at.late {
+  color: var(--accent);
+}
+
+.history-table .cashed-out {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.history-table .cashed-out.success {
+  color: var(--cool);
+}
+
+.history-table .cashed-out.failed {
+  color: var(--danger);
+}
+
+.history-table .result {
+  font-weight: 600;
+}
+
+.history-table .result.win {
+  color: var(--cool);
+}
+
+.history-table .result.loss {
+  color: var(--danger);
+}
+
+.history-empty td {
+  padding: var(--space-2xl) !important;
+}
+
+/* Notices */
+.demo-notices {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.demo-notices .card h3 {
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+}
+
+.demo-notices .card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Session Controls */
+.demo-session {
+  padding-bottom: var(--space-3xl);
+}
+
+.demo-session .card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- Mobile menu --- */
+.nav-mobile { transform: translateX(100%); transition: transform 0.3s ease-out; }
+.nav-mobile.is-open { transform: translateX(0); }
+
+/* --- Phone layout --- */
+@media (max-width: 768px) {
+  .demo-layout { grid-template-columns: 1fr; }
+  .demo-main { height: 60vh; }
+  
+  /* Fixed bottom bar with bet controls and Cash Out */
+  .demo-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: var(--space-lg);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  /* Large Cash Out button */
+  #cash-out-btn {
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    font-size: 1.25rem;
+    background: var(--accent);
+    color: var(--bg);
+  }
+  
+  /* Keep sidebar compact or hide on phone */
+  .demo-sidebar { display: none; }
+}
+
+/* Slow moving background stars */
+@keyframes slowStarMove {
+  0% { transform: translateX(100%) translateY(0%); opacity: 0.3; }
+  100% { transform: translateX(-100%) translateY(100%); opacity: 0.7; }
+}
+
+@keyframes slowStarMove2 {
+  0% { transform: translateX(120%) translateY(20%); opacity: 0.4; }
+  100% { transform: translateX(-80%) translateY(80%); opacity: 0.8; }
+}
+
+@keyframes slowStarMove3 {
+  0% { transform: translateX(150%) translateY(40%); opacity: 0.5; }
+  100% { transform: translateX(-50%) translateY(60%); opacity: 0.9; }
+}
+
+/* Effect keyframes */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20%, 60% { transform: translate(-2px, -2px); }
+  40%, 80% { transform: translate(2px, 2px); }
+}
+
+@keyframes starFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes sparkExplosion {
+  0% { opacity: 1; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+@keyframes greenFlash {
+  0% { opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .trail-segment,
+  .particle,
+  .explosion,
+  #cash-out-btn.pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .star.falling {
+    transform: translate(-50%, calc(-50% + var(--fall-distance, 200px))) scale(1.5) rotate(720deg);
+  }
+  
+  .star.cashing-out {
+    transform: translate(-50%, -150%) scale(0.5) rotate(-360deg);
+    opacity: 0;
+  }
+  
+  .star.crashed {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Focus Styles */
+.btn:focus-visible,
+.input-field:focus-visible,
+.quick-bet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Message feedback */
+.message {
+  position: fixed;
+  top: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  font-size: 1rem;
+  z-index: 100;
+  opacity: 0;
+  transition: transform var(--transition-base) ease-out, opacity var(--transition-base) ease-out;
+  min-width: 200px;
+  text-align: center;
+}
+.message--visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+.message--win { border-color: var(--cool); background: rgba(0,212,170,0.1); color: var(--cool); }
+.message--loss { border-color: var(--danger); background: rgba(255,71,87,0.1); color: var(--danger); }
+.history-chip { display: inline-block; padding: var(--space-xs) var(--space-sm); font-size: 0.75rem; font-weight: 600; border-radius: var(--radius-full); margin: var(--space-xs); color: var(--bg); transition: all var(--transition-fast); }
+.history-chip--early { background: var(--danger); color: #fff; }
+.history-chip--late { background: var(--accent); color: var(--bg); }
+.history-chip--cashout { background: var(--cool); color: var(--bg); }
+
+.info-panel {
+  position: fixed;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  z-index: 50;
+  font-size: 0.875rem;
+  min-width: 200px;
+  text-align: center;
+  color: var(--fg);
+}
+.info-panel .rtp {
+  color: var(--accent);
+  font-weight: 600;
+}
+.info-panel .credits {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay-content {
+  background: var(--bg-card);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 400px;
+  color: var(--fg);
+  text-align: center;
+}
+.overlay-content h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-xl);
+  font-size: 1.25rem;
+}
+.overlay-content ol {
+  margin: 0;
+  padding-left: var(--space-md);
+}
+.overlay-content li {
+  margin-bottom: var(--space-sm);
+  line-height: 1.6;
+}
+.overlay-content button {
+  margin-top: var(--space-md);
+}
+

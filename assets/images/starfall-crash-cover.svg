@@ -1,0 +1,13 @@
+<!-- Starfall Crash Cover SVG placeholder -->
+<svg width="400" height="250" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="250" fill="#0a0a0f"/>
+  <!-- Star path -->
+  <path d="M200 50 C150 100 250 150 200 200 C150 150 250 100 200 50 Z" fill="#c6ff00"/>
+  <!-- Star accent -->
+  <circle cx="200" cy="50" r="15" fill="none" stroke="#c6ff00" stroke-width="2"/>
+  <!-- Falling star trail -->
+  <path d="M200 80 C180 120 160 180 170 200 C180 220 200 240 230 220 C210 200 230 180 220 160 C210 120 200 80 Z" fill="rgba(198,255,0,0.3)" opacity="0.5"/>
+  <!-- Text placeholder -->
+  <text x="200" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#a0a0b0">Starfall Crash</text>
+</svg>

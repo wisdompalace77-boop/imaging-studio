@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Starfall Crash",
+    "genre": "Crash / Arcade",
+    "status": "In Development",
+    "studio": "Wysheid",
+    "shortPitch": "Guide a falling star through the atmosphere — cash out before it burns up.",
+    "storySummary": "A lone star falls from the heavens, growing brighter as it descends. The longer it falls, the more brilliant its light — but wait too long, and it disintegrates. Time your exit to claim the star's radiance.",
+    "features": [
+      "Virtual credits only — no real money",
+      "Adjustable bet amount",
+      "Rising multiplier with real-time animation",
+      "Cash-out button with instant settlement",
+      "Round history with past multipliers",
+      "Animated falling-star visual",
+      "Sound effect placeholders",
+      "Mobile-first touch controls",
+      "RTP explanation page",
+      "Responsible-play notice"
+    ],
+    "rtp": "97% (theoretical long-term return)",
+    "coverImagePath": "assets/images/starfall-crash-cover.svg",
+    "demoPath": "games/crash-game/demo/index.html",
+    "gamePagePath": "games/crash-game/index.html"
+  }
+]

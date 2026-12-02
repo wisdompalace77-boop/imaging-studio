@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="25%" style="stop-color:#2d1b3d"/>
+      <stop offset="50%" style="stop-color:#5d2d3a"/>
+      <stop offset="75%" style="stop-color:#c45a2a"/>
+      <stop offset="100%" style="stop-color:#ffaa44"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3d2a1f"/>
+      <stop offset="50%" style="stop-color:#4a3525"/>
+      <stop offset="100%" style="stop-color:#5d4030"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a1a1a"/>
+      <stop offset="100%" style="stop-color:#3d2520"/>
+    </linearGradient>
+    <radialGradient id="sun3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fffbe6"/>
+      <stop offset="40%" style="stop-color:#ffdd66"/>
+      <stop offset="80%" style="stop-color:#ff8800"/>
+      <stop offset="100%" style="stop-color:#cc4400"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="2560" height="1440" fill="url(#sky3)"/>
+
+  <!-- Sun low on horizon -->
+  <circle cx="2200" cy="900" r="200" fill="url(#sun3)" opacity="0.9"/>
+  <circle cx="2200" cy="900" r="260" fill="#ffaa00" opacity="0.2"/>
+  <circle cx="2200" cy="900" r="320" fill="#ff6600" opacity="0.1"/>
+
+  <!-- Sun rays -->
+  <g stroke="#ffaa00" stroke-width="2" opacity="0.15">
+    <line x1="2200" y1="900" x2="2560" y2="600"/>
+    <line x1="2200" y1="900" x2="2560" y2="750"/>
+    <line x1="2200" y1="900" x2="2560" y2="900"/>
+    <line x1="2200" y1="900" x2="2560" y2="1050"/>
+    <line x1="2200" y1="900" x2="2560" y2="1200"/>
+  </g>
+
+  <!-- Distant mountains -->
+  <path d="M0,800 Q400,600 800,680 Q1200,550 1600,620 Q2000,500 2560,580 L2560,1000 L0,1000 Z" fill="url(#mountain)" opacity="0.7"/>
+
+  <!-- Mid mountains -->
+  <path d="M0,900 Q500,720 1000,800 Q1500,700 2000,780 Q2500,680 2560,750 L2560,1100 L0,1100 Z" fill="url(#mountain)" opacity="0.5"/>
+
+  <!-- Gravel plains -->
+  <path d="M0,1050 Q600,950 1280,1020 Q1960,980 2560,1050 L2560,1440 L0,1440 Z" fill="url(#ground)"/>
+
+  <!-- Quiver trees (Aloe dichotoma) silhouettes -->
+  <g fill="#0d0806">
+    <!-- Tree 1 - left foreground -->
+    <g transform="translate(200, 1050)">
+      <path d="M0,0 Q-15,-60 0,-140 Q15,-60 0,0"/>
+      <path d="M0,-140 Q-40,-180 -10,-240 Q35,-200 20,-240 Q-25,-180 0,-140"/>
+      <path d="M0,-140 Q40,-180 10,-240 Q-35,-200 -20,-240 Q25,-180 0,-140"/>
+      <path d="M0,-140 Q-55,-200 0,-280 Q30,-240 15,-280 Q-30,-200 0,-140"/>
+      <path d="M0,-140 Q55,-200 0,-280 Q-30,-240 -15,-280 Q30,-200 0,-140"/>
+    </g>
+
+    <!-- Tree 2 - mid left -->
+    <g transform="translate(600, 980) scale(0.8)">
+      <path d="M0,0 Q-15,-60 0,-140 Q15,-60 0,0"/>
+      <path d="M0,-140 Q-40,-180 -10,-240 Q35,-200 20,-240 Q-25,-180 0,-140"/>
+      <path d="M0,-140 Q40,-180 10,-240 Q-35,-200 -20,-240 Q25,-180 0,-140"/>
+    </g>
+
+    <!-- Tree 3 - center -->
+    <g transform="translate(1100, 950) scale(0.7)">
+      <path d="M0,0 Q-12,-50 0,-120 Q12,-50 0,0"/>
+      <path d="M0,-120 Q-35,-160 -8,-210 Q30,-180 18,-210 Q-22,-160 0,-120"/>
+      <path d="M0,-120 Q35,-160 8,-210 Q-30,-180 -18,-210 Q22,-160 0,-120"/>
+    </g>
+
+    <!-- Tree 4 - mid right -->
+    <g transform="translate(1600, 970) scale(0.75)">
+      <path d="M0,0 Q-10,-45 0,-110 Q10,-45 0,0"/>
+      <path d="M0,-110 Q-30,-145 -5,-190 Q25,-165 15,-190 Q-18,-145 0,-110"/>
+      <path d="M0,-110 Q30,-145 5,-190 Q-25,-165 -15,-190 Q18,-145 0,-110"/>
+    </g>
+
+    <!-- Tree 5 - right foreground -->
+    <g transform="translate(2100, 1020) scale(0.9)">
+      <path d="M0,0 Q-18,-70 0,-160 Q18,-70 0,0"/>
+      <path d="M0,-160 Q-45,-210 -12,-280 Q40,-230 22,-280 Q-28,-210 0,-160"/>
+      <path d="M0,-160 Q45,-210 12,-280 Q-40,-230 -22,-280 Q28,-210 0,-160"/>
+      <path d="M0,-160 Q-60,-230 0,-320 Q35,-270 18,-320 Q-35,-230 0,-160"/>
+    </g>
+
+    <!-- Tree 6 - far left small -->
+    <g transform="translate(350, 920) scale(0.5)">
+      <path d="M0,0 Q-10,-40 0,-100 Q10,-40 0,0"/>
+      <path d="M0,-100 Q-25,-130 -5,-170 Q20,-150 12,-170 Q-15,-130 0,-100"/>
+    </g>
+
+    <!-- Tree 7 - far right small -->
+    <g transform="translate(2300, 930) scale(0.45)">
+      <path d="M0,0 Q-8,-35 0,-90 Q8,-35 0,0"/>
+      <path d="M0,-90 Q-20,-115 -3,-150 Q15,-130 10,-150 Q-12,-115 0,-90"/>
+    </g>
+  </g>
+
+  <!-- Foreground gravel texture -->
+  <g fill="#3a281d" opacity="0.6">
+    <circle cx="150" cy="1300" r="8"/>
+    <circle cx="400" cy="1350" r="6"/>
+    <circle cx="800" cy="1320" r="10"/>
+    <circle cx="1200" cy="1380" r="7"/>
+    <circle cx="1800" cy="1310" r="9"/>
+    <circle cx="2200" cy="1360" r="6"/>
+    <circle cx="2450" cy="1330" r="8"/>
+  </g>
+
+  <text x="1280" y="1380" font-family="system-ui, sans-serif" font-size="24" fill="#ffaa66" text-anchor="middle" opacity="0.3">NAMIB PLAINS • QUIVER TREE FOREST</text>
+</svg>

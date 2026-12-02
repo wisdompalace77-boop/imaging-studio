@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Wysheid — Get in touch for press, partnerships, player support, or collaboration.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Contact — Wysheid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Wysheid — Home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="6" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">Wysheid</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="games.html" class="nav-link">Games</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="nav-mobile" id="nav-menu" data-nav-menu role="navigation" aria-label="Mobile navigation">
+        <nav>
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="games.html" class="nav-link">Games</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Page Header -->
+    <section class="page-header section-sm">
+      <div class="container">
+        <header class="animate-slide-up">
+          <span class="badge badge-status" style="margin-bottom: var(--space-md);">Get in Touch</span>
+          <h1>Contact <span class="accent-text">Wysheid</span></h1>
+          <p style="margin-top: var(--space-md); max-width: 600px;">
+            We'd love to hear from you. Whether you're a player, press, partner, or fellow creator.
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="section" aria-labelledby="contact-form-title">
+      <div class="container">
+        <div class="grid" style="grid-template-columns: 1fr; gap: var(--space-xl);">
+          <article class="card animate-slide-up" style="padding: var(--space-xl);">
+            <h2 id="contact-form-title">Send a Message</h2>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="grid grid-2">
+                <div class="input-group">
+                  <label for="name" class="input-label">Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" class="input-field" required autocomplete="name" placeholder="Your name">
+                </div>
+                <div class="input-group">
+                  <label for="email" class="input-label">Email <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="input-field" required autocomplete="email" placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="subject" class="input-label">Subject <span class="required" aria-hidden="true">*</span></label>
+                <select id="subject" name="subject" class="input-field" required>
+                  <option value="">Select a topic</option>
+                  <option value="general">General Enquiry</option>
+                  <option value="press">Press / Media</option>
+                  <option value="partnership">Partnership / Collaboration</option>
+                  <option value="support">Player Support</option>
+                  <option value="cultural">Cultural Consultation</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="message" class="input-label">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="input-field textarea" required rows="6" placeholder="Tell us what's on your mind..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-top: var(--space-sm);">
+                Send Message
+              </button>
+              <p class="form-note" style="margin-top: var(--space-md); font-size: 0.875rem; color: var(--fg-subtle);">
+                By submitting, you agree to our <a href="#privacy">Privacy Policy</a>. We'll respond within 2–3 business days.
+              </p>
+            </form>
+            
+            <!-- Success message (hidden by default) -->
+            <div id="form-success" class="hidden animate-fade-in" style="text-align: center; padding: var(--space-xl);">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--cool)" stroke-width="2" style="margin: 0 auto var(--space-md);"><polyline points="20 6 9 17 4 12"/></svg>
+              <h3>Message Sent!</h3>
+              <p style="color: var(--fg-muted);">Thanks for reaching out. We'll get back to you soon.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="send-another" style="margin-top: var(--space-md);">Send Another</button>
+            </div>
+          </article>
+
+          <!-- Contact Info -->
+          <aside>
+            <article class="card animate-slide-up" style="padding: var(--space-xl);">
+              <h3>Direct Contact</h3>
+              <div class="prose" style="margin-top: var(--space-md);">
+                <p><strong>General:</strong> <a href="mailto:hello@wysheid.games">hello@wysheid.games</a></p>
+                <p><strong>Press & Media:</strong> <a href="mailto:press@wysheid.games">press@wysheid.games</a></p>
+                <p><strong>Partnerships:</strong> <a href="mailto:partners@wysheid.games">partners@wysheid.games</a></p>
+                <p><strong>Player Support:</strong> <a href="mailto:support@wysheid.games">support@wysheid.games</a></p>
+              </div>
+            </article>
+
+            <article class="card animate-slide-up" style="padding: var(--space-xl); margin-top: var(--space-lg);">
+              <h3>Social</h3>
+              <div class="flex gap-md" style="margin-top: var(--space-md);">
+                <a href="#" class="social-link social-link-lg" aria-label="Twitter / X">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.308 2.47-8.502-9.24-7.227-8.26h3.308l7.227 8.26-8.502-9.24 3.308-2.47 8.502 9.24 7.227 8.26h-3.308l-7.227-8.26 8.502 9.24-3.308 2.47 8.502-9.24-7.227 8.26z"/></svg>
+                </a>
+                <a href="#" class="social-link social-link-lg" aria-label="GitHub">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.304 3.297-1.304.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#" class="social-link social-link-lg" aria-label="Discord">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.778-.693 1.205a17.2 17.2 0 0 0-5.06 0c-.252-.427-.484-.83-.694-1.205a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.678 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.057 19.9 19.9 0 0 0 5.994 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 1 .105-.041c.353-.06.712-.094 1.075-.094.364 0 .723.034 1.074.094 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="card animate-slide-up" style="padding: var(--space-xl); margin-top: var(--space-lg); border-color: var(--warm);">
+              <h3 style="color: var(--warm);">Response Times</h3>
+              <ul style="list-style: none; padding: 0; margin-top: var(--space-md);">
+                <li style="padding: var(--space-sm) 0; display: flex; justify-content: space-between;">
+                  <span>Press / Media</span>
+                  <strong style="color: var(--accent);">24–48 hours</strong>
+                </li>
+                <li style="padding: var(--space-sm) 0; display: flex; justify-content: space-between;">
+                  <span>Player Support</span>
+                  <strong style="color: var(--accent);">2–3 business days</strong>
+                </li>
+                <li style="padding: var(--space-sm) 0; display: flex; justify-content: space-between;">
+                  <span>Partnerships</span>
+                  <strong style="color: var(--accent);">3–5 business days</strong>
+                </li>
+                <li style="padding: var(--space-sm) 0; display: flex; justify-content: space-between;">
+                  <span>General Enquiries</span>
+                  <strong style="color: var(--accent);">3–5 business days</strong>
+                </li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal & Policy Links -->
+    <section class="section" aria-labelledby="legal-title">
+      <div class="container">
+        <header class="section-header text-center animate-fade-in">
+          <h2 id="legal-title">Legal & Policies</h2>
+        </header>
+        <div class="grid grid-3">
+          <article class="card animate-slide-up" style="padding: var(--space-xl); text-align: center;" id="privacy">
+            <h3>Privacy Policy</h3>
+            <p style="margin-top: var(--space-md);">We collect minimal data — only what you voluntarily provide via contact forms. No tracking, no analytics, no third-party cookies. Your email is used solely to respond to your message.</p>
+            <a href="#" class="btn btn-ghost btn-sm" style="margin-top: var(--space-md);">Read Full Policy</a>
+          </article>
+          <article class="card animate-slide-up" style="padding: var(--space-xl); text-align: center;" id="terms">
+            <h3>Terms of Service</h3>
+            <p style="margin-top: var(--space-md);">Our games are free to play using virtual credits only. No real money involved. No guarantees of outcomes. By playing, you accept that virtual credits have no monetary value and cannot be exchanged for cash or prizes.</p>
+            <a href="#" class="btn btn-ghost btn-sm" style="margin-top: var(--space-md);">Read Full Terms</a>
+          </article>
+          <article class="card animate-slide-up" style="padding: var(--space-xl); text-align: center; border-color: var(--warm);" id="responsible">
+            <h3 style="color: var(--warm);">Responsible Play</h3>
+            <p style="margin-top: var(--space-md);">Gaming should be fun, not harmful. Set time limits. Take breaks. Never chase losses. Virtual credits have no real-world value. If gaming affects your wellbeing, reach out for support.</p>
+            <a href="#" class="btn btn-warm btn-sm" style="margin-top: var(--space-md);">Get Help</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header text-center animate-fade-in">
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+        </header>
+        <div class="card animate-slide-up" style="max-width: 800px; margin: 0 auto;">
+          <dl class="faq-list" style="padding: var(--space-xl);">
+            <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                Can I win real money playing Starfall Crash?
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                <strong>No.</strong> Starfall Crash uses virtual credits only. There are no real-money deposits, withdrawals, or prizes. The game is for entertainment purposes only.
+              </dd>
+            </div>
+            <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                What does 97% RTP mean?
+                <svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                RTP (Return to Player) is a theoretical long-term average. Over many thousands of rounds, the game returns approximately 97% of all credits wagered. It is not a guarantee for any individual session — outcomes are random.
+              </dd>
+            </div>
+            <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                Is the game provably fair?
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                This demo does not implement a cryptographic commit-reveal system. The crash point is determined by a client-side PRNG. For entertainment purposes only.
+              </dd>
+            </div>
+            <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                Can I play offline?
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                Yes! Once the page loads, the demo works completely offline. Your session balance persists in localStorage.
+              </dd>
+            </div>
+            <div class="faq-item" style="border-bottom: 1px solid var(--border);">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                How do I reset my virtual credits?
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                Use the "Reset Session" button in the demo, or clear your browser's localStorage for the site. You'll start fresh with 1,000 credits.
+              </dd>
+            </div>
+            <div class="faq-item">
+              <dt style="font-weight: 600; padding: var(--space-md) 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                Will there be more games?
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </dt>
+              <dd style="padding: 0 0 var(--space-md); color: var(--fg-muted); display: none;">
+                Yes! We're working on strategy games, interactive fiction, and educational tools inspired by African heritage. <a href="index.html#newsletter">Subscribe</a> to stay updated.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Wysheid — Home">
+            <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="6" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">Wysheid</span>
+          </a>
+          <p class="footer-tagline">Games with wisdom. African-inspired. Responsibly crafted.</p>
+          <div class="footer-social flex gap-md">
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.308 2.47-8.502-9.24-7.227-8.26h3.308l7.227 8.26-8.502-9.24 3.308-2.47 8.502 9.24 7.227 8.26h-3.308l-7.227-8.26 8.502 9.24-3.308 2.47 8.502 9.24 7.227 8.26z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.304 3.297-1.304.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.778-.693 1.205a17.2 17.2 0 0 0-5.06 0c-.252-.427-.484-.83-.694-1.205a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.678 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.057 19.9 19.9 0 0 0 5.994 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 1 .105-.041c.353-.06.712-.094 1.075-.094.364 0 .723.034 1.074.094 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Games">
+          <h4>Games</h4>
+          <ul>
+            <li><a href="games/crash-game/index.html">Starfall Crash</a></li>
+            <li><a href="games/crash-game/demo/index.html">Play Demo</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><a href="mailto:hello@wysheid.games">hello@wysheid.games</a></p>
+          <p><a href="contact.html">Press & Partnerships</a></p>
+          <p><a href="contact.html">Player Support</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Wysheid. All rights reserved. Virtual credits only — no real money gambling.</p>
+        <div class="footer-links">
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+          <a href="#responsible">Responsible Play</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Contact form handling
+    const form = document.getElementById('contact-form');
+    const successDiv = document.getElementById('form-success');
+    const sendAnotherBtn = document.getElementById('send-another');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData);
+      
+      // Validate
+      if (!data.name || !data.email || !data.subject || !data.message) {
+        return;
+      }
+      
+      // Show loading state
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call (replace with actual endpoint like Formspree, Netlify Forms, etc.)
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Show success
+      form.classList.add('hidden');
+      successDiv.classList.remove('hidden');
+      
+      // Reset form
+      form.reset();
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    });
+
+    sendAnotherBtn?.addEventListener('click', () => {
+      successDiv.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item dt').forEach(dt => {
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dd.style.display !== 'none';
+        dd.style.display = isOpen ? 'none' : 'block';
+        dt.querySelector('svg').style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  </script>
+</body>
+</html>

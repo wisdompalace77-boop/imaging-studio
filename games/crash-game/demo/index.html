@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Starfall Crash Demo — Wysheid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header header-demo" role="banner">
+    <div class="container header-inner">
+      <a href="../../../index.html" class="logo" aria-label="Wysheid — Home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="6" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">Wysheid</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../../../index.html" class="nav-link">Home</a></li>
+          <li><a href="../games.html" class="nav-link">Games</a></li>
+          <li><a href="../../../about.html" class="nav-link">About</a></li>
+          <li><a href="../../../contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="nav-mobile" id="nav-menu" data-nav-menu role="navigation" aria-label="Mobile navigation">
+        <nav>
+          <a href="../../../index.html" class="nav-link">Home</a>
+          <a href="../games.html" class="nav-link">Games</a>
+          <a href="../../../about.html" class="nav-link">About</a>
+          <a href="../../../contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Game Header -->
+    <section class="demo-header section-sm">
+      <div class="container">
+        <header class="flex flex-col items-center text-center gap-sm">
+          <span class="badge badge-live">Live Demo</span>
+          <h1>Starfall Crash</h1>
+          <p style="color: var(--fg-muted); max-width: 500px;">Guide a falling star through the atmosphere — cash out before it burns up.</p>
+          <div class="flex gap-sm flex-wrap justify-center" style="margin-top: var(--space-sm);">
+            <a href="../index.html" class="btn btn-secondary btn-sm">← Game Details</a>
+            <a href="../../../games.html" class="btn btn-ghost btn-sm">All Games</a>
+          </div>
+        </header>
+      </div>
+    </section>
+
+    <!-- Game Area -->
+    <section class="demo-game section" aria-labelledby="game-area-title">
+      <div class="container">
+        <h2 id="game-area-title" class="sr-only">Game Area</h2>
+        
+        <div class="demo-layout">
+          <!-- Left: Multiplier Display -->
+          <div class="demo-main">
+            <!-- Night-sky game stage with graph -->
+            <canvas id="game-canvas" aria-hidden="true" width="800" height="450"></canvas>
+            <canvas id="graph-canvas" aria-hidden="true" width="800" height="450"></canvas>
+            <div class="slow-star" id="slow-star-1" style="left: 10%; top: 30%; animation-delay: 0s;"></div>
+            <div class="slow-star" id="slow-star-2" style="left: 30%; top: 50%; animation-delay: 5s;"></div>
+            <div class="slow-star" id="slow-star-3" style="left: 60%; top: 20%; animation-delay: 10s;"></div>
+            <div class="slow-star" id="slow-star-4" style="left: 80%; top: 60%; animation-delay: 15s;"></div>
+
+            <!-- Multiplier Canvas -->
+            <div class="multiplier-display" role="status" aria-live="polite" aria-label="Current multiplier">
+              <canvas id="multiplier-canvas" aria-hidden="true"></canvas>
+              <div class="multiplier-overlay">
+                <div class="multiplier-value" id="multiplier-value">1.00x</div>
+                <div class="multiplier-status" id="multiplier-status" aria-atomic="true">Place your bet</div>
+              </div>
+            </div>
+
+            <!-- Star Animation Container -->
+            <div class="star-container" id="star-container" aria-hidden="true">
+              <div class="star" id="star"></div>
+              <div class="star-trail" id="star-trail"></div>
+              <div class="particles" id="particles"></div>
+            </div>
+
+            <!-- Crash Effect -->
+            <div class="crash-effect" id="crash-effect" aria-hidden="true">
+              <div class="explosion" id="explosion"></div>
+            </div>
+          </div>
+
+          <!-- Right: Controls & Info -->
+          <aside class="demo-sidebar">
+            <!-- Balance & Bet -->
+            <div class="card demo-panel">
+              <h3>Virtual Credits</h3>
+              <div class="balance-display" style="margin-top: var(--space-md);">
+                <div class="balance-label">Balance</div>
+                <div class="balance-value" id="balance-value">1,000</div>
+                <div class="balance-note">Virtual credits only — no real value</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="bet-controls" style="margin-top: var(--space-lg);">
+                <div class="input-group">
+                  <label for="bet-amount" class="input-label">Bet Amount</label>
+                  <div class="flex gap-sm">
+                    <input type="number" id="bet-amount" class="input-field" min="1" max="1000" step="1" value="10" aria-describedby="bet-hint">
+                    <button type="button" id="bet-max" class="btn btn-secondary btn-sm" style="height: 100%;">Max</button>
+                  </div>
+                  <p id="bet-hint" style="font-size: 0.75rem; color: var(--fg-subtle);">Min: 1 | Max: Balance</p>
+                </div>
+
+                <div class="quick-bets" style="margin-top: var(--space-md);" role="group" aria-label="Quick bet amounts">
+                  <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="10">10</button>
+                  <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="50">50</button>
+                  <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="100">100</button>
+                  <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="500">500</button>
+                </div>
+
+                <div class="flex gap-sm" style="margin-top: var(--space-lg);">
+                  <button type="button" id="place-bet-btn" class="btn btn-primary btn-lg btn-full" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M12 8v4l4 2"/>
+                    </svg>
+                    Place Bet
+                  </button>
+                </div>
+
+                <button type="button" id="cash-out-btn" class="btn btn-warm btn-lg btn-full" style="margin-top: var(--space-md); display: none;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 12V7H5"/>
+                    <path d="M21 12l-9 9"/>
+                    <path d="M21 12l-9-9"/>
+                    <path d="M3 12h18"/>
+                  </svg>
+                  <span id="cash-out-text">Cash Out</span>
+                  <span id="cash-out-value" class="cash-out-value"></span>
+                </button>
+
+                <button type="button" id="next-round-btn" class="btn btn-secondary btn-full" style="margin-top: var(--space-md); display: none;">
+                  Next Round
+                </button>
+              </div>
+            </div>
+
+            <!-- Auto Cash Out -->
+            <div class="card demo-panel" style="margin-top: var(--space-lg);">
+              <h3>Auto Cash Out</h3>
+              <div class="input-group" style="margin-top: var(--space-md);">
+                <label for="auto-cashout" class="input-label">Cash out at multiplier</label>
+                <div class="flex gap-sm">
+                  <input type="number" id="auto-cashout" class="input-field" min="1.01" max="1000" step="0.01" placeholder="e.g. 2.00">
+                  <span class="input-suffix">x</span>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--fg-subtle);">Leave empty to disable</p>
+              </div>
+              <div class="flex gap-sm" style="margin-top: var(--space-md);">
+                <button type="button" id="auto-cashout-preset-1" class="btn btn-ghost btn-sm flex-1" data-value="1.50">1.50x</button>
+                <button type="button" id="auto-cashout-preset-2" class="btn btn-ghost btn-sm flex-1" data-value="2.00">2.00x</button>
+                <button type="button" id="auto-cashout-preset-3" class="btn btn-ghost btn-sm flex-1" data-value="5.00">5.00x</button>
+              </div>
+            </div>
+
+            <!-- Game Stats -->
+            <div class="card demo-panel" style="margin-top: var(--space-lg);">
+              <h3>Session Stats</h3>
+              <div class="stats-grid" style="margin-top: var(--space-md);">
+                <div class="stat-item">
+                  <div class="stat-value" id="stat-rounds">0</div>
+                  <div class="stat-label">Rounds</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="stat-won">0</div>
+                  <div class="stat-label">Won</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="stat-lost">0</div>
+                  <div class="stat-label">Lost</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value" id="stat-profit">0</div>
+                  <div class="stat-label">Profit</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom bar for phone: bet controls + large Cash Out -->
+    <div class="demo-bottom-bar">
+      <div class="balance-display" style="margin-bottom: var(--space-md);">
+        <div class="balance-label">Balance</div>
+        <div class="balance-value" id="demo-balance-value">1,000</div>
+        <div class="balance-note">Virtual credits only</div>
+      </div>
+      <div class="bet-controls" style="width: 100%;">
+        <div class="input-group">
+          <label for="bet-amount" class="input-label">Bet Amount</label>
+          <div class="flex gap-sm">
+            <input type="number" id="demo-bet-amount" class="input-field" min="1" max="1000" step="1" value="10" aria-describedby="demo-bet-hint">
+            <button type="button" id="demo-bet-max" class="btn btn-secondary btn-sm" style="height: 100%;">Max</button>
+          </div>
+          <p id="demo-bet-hint" style="font-size: 0.75rem; color: var(--fg-subtle);">Min: 1 | Max: Balance</p>
+        </div>
+        <div class="quick-bets" style="margin-top: var(--space-md);" role="group" aria-label="Quick bet amounts">
+          <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="10">10</button>
+          <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="50">50</button>
+          <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="100">100</button>
+          <button type="button" class="btn btn-ghost btn-sm quick-bet" data-amount="500">500</button>
+        </div>
+        <div class="flex gap-sm" style="margin-top: var(--space-lg);">
+          <button type="button" id="demo-place-bet-btn" class="btn btn-primary btn-lg btn-full" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4l4 2"/>
+            </svg>
+            Place Bet
+          </button>
+        </div>
+      </div>
+      <button type="button" id="demo-cash-out-btn" class="btn btn-warm btn-lg btn-full">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12V7H5"/>
+          <path d="M21 12l-9 9"/>
+          <path d="M21 12l-9-9"/>
+          <path d="M3 12h18"/>
+        </svg>
+        Cash Out
+      </button>
+    </div>
+
+</div>
+
+    <!-- How to play overlay -->
+    <div id="how-to-play-overlay" class="overlay" style="display: none;">
+      <div class="overlay-content">
+        <h3>How to Play Starfall Crash</h3>
+        <ol style="margin: var(--space-md) 0; padding-left: var(--space-md);">
+          <li><strong>Place a bet</strong> — Set your virtual credit wager using the number pad or quick-bet buttons. Minimum bet is 1 credit.</li>
+          <li><strong>Watch the star climb</strong> — The star rises through the atmosphere. The multiplier increases in real-time. The longer you wait, the higher the reward — but wait too long and the star will burn up!</li>
+          <li><strong>Cash out before it burns up</strong> — Click the Cash Out button to lock in your multiplier and collect your winnings. Virtual credits are added to your balance automatically.</li>
+        </ol>
+        <button id="close-overlay" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <button type="button" id="mute-btn" class="btn btn-ghost btn-sm" style="position: fixed; right: var(--space-lg); top: var(--space-lg); z-index: 50;"
+      aria-label="Toggle mute">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 16.5a2.5 2.5 0 1 1-3.5-3.5 2.5 2.5 0 0 1 3.5 3.5zm-8-8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm8.5 4.5a2.5 2.5 0 1 0-3.5 2.5 2.5 2.5 0 0 1 3.5-2.5zm-9.5-4.5a2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1-5 0zm8.5 0a2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1-5 0zm8.5-4.5a2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 5 0z"/></svg>
+      Sound: On
+    </button>
+
+    <!-- Info panel -->
+    <div id="info-panel" class="info-panel">
+      <div>RTP: <span class="rtp">97%</span></div>
+      <div>Virtual credits only</div>
+    </div>
+
+    <!-- Round History -->
+    <section class="demo-history section" aria-labelledby="history-title">
+      <div class="container">
+        <header class="flex justify-between items-center" style="margin-bottom: var(--space-lg);">
+          <h2 id="history-title">Round History</h2>
+          <button type="button" id="clear-history" class="btn btn-ghost btn-sm">Clear History</button>
+        </header>
+        <div class="card" style="overflow: hidden;">
+          <div class="history-table-container">
+            <table class="history-table" id="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Round</th>
+                  <th scope="col">Bet</th>
+                  <th scope="col">Crashed At</th>
+                  <th scope="col">Cashed Out</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <tr class="history-empty">
+                  <td colspan="5" style="text-align: center; padding: var(--space-xl); color: var(--fg-subtle);">
+                    No rounds played yet. Place a bet to start!
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RTP & Responsible Play Notice -->
+    <section class="demo-notices section-lg" aria-labelledby="notices-title">
+      <div class="container">
+        <div class="grid grid-2">
+          <article class="card" style="padding: var(--space-xl);">
+            <h3 id="notices-title" style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              <span>RTP: 97%</span>
+            </h3>
+            <p style="color: var(--fg-muted); font-size: 0.875rem;">
+              Theoretical Return to Player over millions of rounds. Individual sessions vary wildly — you can lose all credits quickly. 
+              <a href="../rtp.md" style="color: var(--accent);">Read full RTP details</a>
+            </p>
+          </article>
+          <article class="card" style="padding: var(--space-xl); border-color: var(--warm);">
+            <h3 style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); color: var(--warm);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warm)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Responsible Play</span>
+            </h3>
+            <p style="color: var(--fg-muted); font-size: 0.875rem;">
+              Virtual credits only — no real money. Set limits. Take breaks. Never chase losses. 
+              <a href="../../../contact.html#responsible" style="color: var(--warm);">Get help</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session Controls -->
+    <section class="demo-session section" aria-labelledby="session-title">
+      <div class="container">
+        <div class="card" style="padding: var(--space-lg); text-align: center;">
+          <h3 id="session-title" style="margin-bottom: var(--space-md);">Session Controls</h3>
+          <div class="flex gap-md justify-center flex-wrap">
+            <button type="button" id="reset-session" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              </svg>
+              Reset Session (1,000 credits)
+            </button>
+            <button type="button" id="reset-history" class="btn btn-ghost">
+              Clear Round History
+            </button>
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.875rem; color: var(--fg-subtle);">
+            Your balance and history are saved in your browser's localStorage.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../../index.html" class="logo" aria-label="Wysheid — Home">
+            <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="6" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">Wysheid</span>
+          </a>
+          <p class="footer-tagline">Games with wisdom. African-inspired. Responsibly crafted.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="../../../index.html">Home</a></li>
+            <li><a href="../../games.html">Games</a></li>
+            <li><a href="../../../about.html">About</a></li>
+            <li><a href="../../../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Games">
+          <h4>Games</h4>
+          <ul>
+            <li><a href="../index.html">Starfall Crash</a></li>
+            <li><a href="index.html">Play Demo</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><a href="mailto:hello@wysheid.games">hello@wysheid.games</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Wysheid. All rights reserved. Virtual credits only — no real money gambling.</p>
+        <div class="footer-links">
+          <a href="../../../contact.html#privacy">Privacy Policy</a>
+          <a href="../../../contact.html#terms">Terms of Service</a>
+          <a href="../../../contact.html#responsible">Responsible Play</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../main.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* ---------- Uranium Slot – polished dark theme with Namibian-inspired accents ---------- */
+
+/* --- Core design variables (re‑declared so this slot can stand alone) --- */
+:root {
+  --night-bg: #0b0d17;
+  --accent: #e74c3c;          /* warm red‑orange from Sossusvlei dunes */
+  --warm: #e74c3c;
+  --cool: #2ecc71;
+  --uranium: #39ff14;         /* neon‑green uranium glow */
+}
+
+/* --- Page background subtle texture from Deadvlei SVG (embed as data URI) --- */
+body {
+  margin:0; padding:0; min-height:100vh; font-family:system-ui, sans-serif;
+  background:var(--night-bg);
+  color:#eee;
+}
+
+/* --- Jackpot meter (top‑center) --- */
+.jackpot-meter {
+  position:fixed; top:20px; left:50%; transform:translateX(-50%);
+  width:220px; height:10px; background:#222; border-radius:5px; overflow:hidden; z-index:50;
+}
+.jackpot-fill {
+  height:100%; width:0%; background:var(--uranium); transition:width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* --- Reel grid (5 reels, 3 rows) – CSS only, no Canvas ---------- */
+.reel-grid {
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:8px; justify-content:center;
+  margin:60px auto 0; max-width:960px; width:90%;
+}
+.reel {
+  position:relative; width:80px; height:180px;
+  background:linear-gradient(135deg, #1a1d29 0%, #0d0f1a 100%);
+  border-radius:10px; padding:6px; border:2px solid #333;
+  overflow:hidden; transition:transform .2s ease;
+}
+.reel::before,
+.reel::after {
+  content:""; position:absolute; inset:0;
+  border-radius:10px; pointer-events:none;
+}
+.reel::before { background:rgba(255,255,255,.03); }
+.reel:focus { outline:none; transform:scale(1.02); }
+
+.symbol {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; font-size:22px; line-height:1;
+  color:var(--uranium); text-shadow:0 0 6px rgba(57,255,20, .8);
+  user-select:none;
+}
+.symbol.wild   { color:var(--uranium); text-shadow:0 0 8px var(--uranium), 0 0 12px #0ff; }
+.symbol.scatter { filter: drop-shadow(0 0 6px var(--uranium)); }
+
+/* --- Spinning animation (reels rotate briefly then settle) --- */
+@keyframes reelSpin {
+  from { transform:rotateX(0deg); }
+  to { transform:rotateX(360deg); } /* simplified; actual slot would have per‑reel offsets */
+}
+.spinning .reel { animation: reelSpin .8s linear forwards; }
+
+/* --- Buttons --- */
+.btn {
+  display:inline-block; padding:12px 24px; margin:10px 0;
+  font-family:inherit; font-size:1rem; cursor:pointer;
+  border:none; border-radius:6px; transition:background .2s, transform .1s;
+}
+.btn:focus-visible { outline:2px solid var(--uranium); outline-offset:2px; }
+.btn:hover { filter:brightness(1.15); }
+.btn:active { transform:scale(.98); }
+
+.spin-btn  { background:var(--warm); color:#fff; }
+.cash-out-btn { background:var(--cool); color:#fff; }
+
+/* --- History chips (below reels) --- */
+.history { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
+.chip {
+  padding:6px 12px; font-size:.85rem; border-radius:6px; color:#fff;
+  background:#444; min-width:60px; text-align:center;
+}
+
+/* --- Overlays (shared with crash‑game) --- */
+.overlay, .info-panel {
+  display:none; position:fixed; inset:0; z-index:100;
+  backdrop-filter:blur(4px);
+}
+.overlay { background:rgba(0,0,0,.8); }
+.overlay-content {
+  position:absolute; width:90%; max-width:420px; margin:auto; top:50%; left:50%;
+  transform:translate(-50%,-50%); background:#111; padding:2rem; border-radius:10px; color:#eee;
+}
+.close-overlay { float:right; font-size:1.3rem; cursor:pointer; color:#aaa; }
+
+/* --- Screen‑shake on jackpot hit --- */
+@keyframes screenShake {
+  0%,100% { transform:translate(1px,1px) rotate(0deg); }
+  10%  { transform:translate(-1px,-2px) rotate(-1deg); }
+  20%  { transform:translate(-3px,0px) rotate(1deg); }
+  30%  { transform:translate(3px,2px) rotate(0deg); }
+  40%  { transform:translate(1px,-1px) rotate(1deg); }
+  50%  { transform:translate(-1px,2px) rotate(-1deg); }
+  60%  { transform:translate(-3px,1px) rotate(1deg); }
+  70%  { transform:translate(3px,1px) rotate(-1deg); }
+  80%  { transform:translate(-1px,-1px) rotate(1deg); }
+  90%  { transform:translate(1px,2px) rotate(-1deg); }
+}
+.screen-shake { animation: screenShake .5s ease-in-out; }
+
+/* --- “Rock‑Eruption” bonus animation --- */
+@keyframes rockErupt {
+  0%   { transform:scale(1) rotate(0deg); opacity:1; }
+  20%  { transform:scale(1.25) rotate(12deg); opacity:1; }
+  40%  { transform:scale(.85) rotate(-12deg); opacity:1; }
+  60%  { transform:scale(1.1) rotate(6deg); opacity:0.7; }
+  80%  { transform:scale(1) rotate(0deg); opacity:0.5; }
+  100% { transform:scale(1) rotate(0deg); opacity:0; }
+}
+.rock-erupt { animation: rockErupt .6s ease-out; }
+
+/* --- Optional: subtle gradient background using the Uranium accent --- */
+body::after {
+  content:""; position:fixed; inset:0;
+  background:radial-gradient(ellipse at 30% 20%, rgba(57,255,20,.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(231,76,60,.12) 0%, transparent 50%);
+  pointer-events:none; z-index:0;
+}

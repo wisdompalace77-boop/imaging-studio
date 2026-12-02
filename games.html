@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All games by Wysheid — African-inspired game studio. Browse and play demos.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Games — Wysheid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Wysheid — Home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="6" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">Wysheid</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="games.html" class="nav-link active" aria-current="page">Games</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="nav-mobile" id="nav-menu" data-nav-menu role="navigation" aria-label="Mobile navigation">
+        <nav>
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="games.html" class="nav-link">Games</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Page Header -->
+    <section class="page-header section-sm">
+      <div class="container">
+        <header class="animate-slide-up">
+          <span class="badge badge-status" style="margin-bottom: var(--space-md);">Our Games</span>
+          <h1>Games by <span class="accent-text">Wysheid</span></h1>
+          <p style="margin-top: var(--space-md); max-width: 600px;">
+            African-inspired browser games crafted with wisdom. Virtual credits, real wonder, responsible play.
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="section" aria-labelledby="games-list-title">
+      <div class="container">
+        <div class="grid grid-2 grid-3 grid-4" id="games-grid" role="list">
+          <!-- Games loaded from data/games.json -->
+        </div>
+        
+        <div id="games-empty" class="text-center animate-fade-in" style="display: none; padding: var(--space-3xl);">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--fg-subtle)" stroke-width="1.5" style="margin: 0 auto var(--space-lg);">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M9 9h6v6H9z"/>
+            <path d="M15 15h3v3h-3z"/>
+          </svg>
+          <h2>No Games Yet</h2>
+          <p style="color: var(--fg-muted);">Games will appear here once added to the studio catalogue.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming Soon Notice -->
+    <section class="section" aria-labelledby="coming-soon-title">
+      <div class="container">
+        <div class="card animate-slide-up" style="max-width: 800px; margin: 0 auto; text-align: center;">
+          <div class="coming-soon-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--warm)" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h2 id="coming-soon-title">More Games Coming Soon</h2>
+          <p style="max-width: 500px; margin: var(--space-md) auto var(--space-lg);">
+            We're working on new experiences inspired by African landscapes, folklore, and creative traditions. 
+            Sign up for our newsletter to be the first to know.
+          </p>
+          <a href="index.html#newsletter" class="btn btn-warm">Get Notified</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Wysheid — Home">
+            <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 6 L16 26 M6 16 L26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="6" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">Wysheid</span>
+          </a>
+          <p class="footer-tagline">Games with wisdom. African-inspired. Responsibly crafted.</p>
+          <div class="footer-social flex gap-md">
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.308 2.47-8.502-9.24-7.227-8.26h3.308l7.227 8.26-8.502-9.24 3.308-2.47 8.502 9.24 7.227 8.26h-3.308l-7.227-8.26 8.502 9.24-3.308 2.47 8.502-9.24-7.227 8.26z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.304 3.297-1.304.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.778-.693 1.205a17.2 17.2 0 0 0-5.06 0c-.252-.427-.484-.83-.694-1.205a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.678 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.057 19.9 19.9 0 0 0 5.994 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 1 .105-.041c.353-.06.712-.094 1.075-.094.364 0 .723.034 1.074.094 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Games">
+          <h4>Games</h4>
+          <ul>
+            <li><a href="../games/crash-game/index.html">Starfall Crash</a></li>
+            <li><a href="../games/crash-game/demo/index.html">Play Demo</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><a href="mailto:hello@wysheid.games">hello@wysheid.games</a></p>
+          <p><a href="contact.html">Press & Partnerships</a></p>
+          <p><a href="contact.html">Player Support</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Wysheid. All rights reserved. Virtual credits only — no real money gambling.</p>
+        <div class="footer-links">
+          <a href="contact.html#privacy">Privacy Policy</a>
+          <a href="contact.html#terms">Terms of Service</a>
+          <a href="contact.html#responsible">Responsible Play</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+  <script>
+    // Load all games from data/games.json and render
+    async function loadGames() {
+      try {
+        const res = await fetch('../data/games.json');
+        const games = await res.json();
+        const grid = document.getElementById('games-grid');
+        const empty = document.getElementById('games-empty');
+        
+        if (!grid) return;
+        
+        if (games.length === 0) {
+          grid.style.display = 'none';
+          if (empty) empty.style.display = 'block';
+          return;
+        }
+        
+        grid.innerHTML = games.map(game => `
+          <article class="card card-interactive game-card animate-slide-up" role="listitem" onclick="window.location.href='${game.gamePagePath}'" tabindex="0" aria-label="View ${game.title} details">
+            <div class="game-card-image">
+              <div class="placeholder-media" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="20" stroke="var(--accent)" stroke-width="2" stroke-dasharray="125" stroke-dashoffset="35"/>
+                  <path d="M24 8 L24 40 M8 24 L40 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="8" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <span class="badge badge-status" style="position: absolute; top: var(--space-md); left: var(--space-md);">${game.status}</span>
+            </div>
+            <div class="game-card-content">
+              <h3 class="game-card-title">${game.title}</h3>
+              <p class="game-card-pitch">${game.shortPitch}</p>
+              <div class="game-card-meta flex gap-md">
+                <span class="meta-item"><strong>${game.genre}</strong></span>
+                <span class="meta-item"><strong>${game.rtp}</strong></span>
+              </div>
+              <div class="game-card-actions flex gap-sm mt-md">
+                <a href="${game.demoPath}" class="btn btn-primary btn-sm btn-full">Play Demo</a>
+                <a href="${game.gamePagePath}" class="btn btn-secondary btn-sm btn-full">Details</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        console.error('Failed to load games:', err);
+        const grid = document.getElementById('games-grid');
+        const empty = document.getElementById('games-empty');
+        if (grid) grid.style.display = 'none';
+        if (empty) empty.style.display = 'block';
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadGames);
+    } else {
+      loadGames();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Uranium Slot — Namibia Miner</title>
+  <link rel="stylesheet" href="../../../style.css">
+  <style>
+    /* ----- Uranium‑Slot specific overrides ----- */
+    :host-context(.uranium-slot) {
+      --uranium: #39ff14;
+      --jackpot-track: #111;
+    }
+    .jackpot-meter { position:absolute; top:20px; left:50%; transform:translateX(-50%); width:200px; height:8px; background:var(--jackpot-track); border-radius:4px; overflow:hidden; z-index:50; }
+    .jackpot-fill { height:100%; width:0%; background:var(--uranium); transition:width .4s ease-out; }
+    .reel-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; justify-content:center; margin:30px 0; }
+    .reel { position:relative; width:80px; height:180px; background:var(--night-bg); border-radius:8px; padding:6px; }
+    .symbol { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:var(--uranium); font-size:24px; }
+    .spin-btn, .cash-out-btn { width:180px; padding:12px; margin:10px 0; font-family:inherit; font-size:1rem; cursor:pointer; }
+    .spin-btn { background:var(--warm); color:#fff; border:none; border-radius:4px; }
+    .cash-out-btn { background:var(--cool); color:#fff; border:none; border-radius:4px; }
+    .history { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+    .chip { padding:6px 10px; font-size:0.85rem; border-radius:4px; color:#fff; background:#555; }
+    .overlay, .info-panel { display:none; position:fixed; inset:0; z-index:100; }
+    .overlay { background:rgba(0,0,0,.7); }
+    .overlay-content, .info-panel { position:absolute; width:90%; max-width:400px; margin:auto; top:50%; left:50%; transform:translate(-50%,-50%); background:#111; padding:2rem; border-radius:8px; color:#eee; }
+    .how-to-play h3 { margin-top:0; color:var(--accent); }
+    .mute-btn { position:fixed; top:10px; right:10px; background:#555; color:#fff; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- Mute toggle (shared) -->
+  <button class="mute-btn" id="muteBtn" aria-label="Mute">On</button>
+
+  <!-- Info panel (shared) -->
+  <div class="info-panel" id="infoPanel" aria-label="RTP info">
+    <strong>RTP 97%</strong> • Virtual credits only
+  </div>
+
+  <!-- How‑to‑play overlay (shared) -->
+  <div class="overlay" id="howToPlayOverlay">
+    <div class="overlay-content">
+      <h3>How to Play</h3>
+      <ol>
+        <li>Place your bet using the <strong>Spin</strong> button.</li>
+        <li>Match symbols across the 5‑reel grid.</li>
+        <li>Land <span class="symbol">⛏️</span> (Pickaxe) or <span class="symbol">💎</span> (Geode) for bigger payouts.</li>
+        <li>Three <span class="symbol" style="color:#39ff14">★</span> scatter triggers the <strong>Rock‑Eruption</strong> bonus.</li>
+        <li>Fill the progressive jackpot meter (top‑center) for a chance at 1 000 credits.</li>
+      </ol>
+      <p><em>Inspired by the mbira‑style rhythms of the Himba people – play with the sound of the wind over the dunes.</em></p>
+      <button class="close-overlay" aria-label="Close">Close</button>
+    </div>
+  </div>
+
+  <!-- Progressive jackpot meter -->
+  <div class="jackpot-meter">
+    <div class="jackpot-fill" id="jackpotFill"></div>
+  </div>
+
+  <!-- Reel grid -->
+  <div class="reel-grid" id="reelGrid"></div>
+
+  <!-- Buttons -->
+  <button class="spin-btn" id="spinBtn">Spin</button>
+  <button class="cash-out-btn" id="cashOutBtn">Cash Out</button>
+
+  <!-- History chips -->
+  <div class="history" id="history"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

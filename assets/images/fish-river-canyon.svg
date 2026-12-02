@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1a2a"/>
+      <stop offset="30%" style="stop-color:#1a2d42"/>
+      <stop offset="60%" style="stop-color:#4a2c1a"/>
+      <stop offset="100%" style="stop-color:#cc5522"/>
+    </linearGradient>
+    <linearGradient id="canyonWall1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b3a1a"/>
+      <stop offset="30%" style="stop-color:#b84a22"/>
+      <stop offset="60%" style="stop-color:#d46a35"/>
+      <stop offset="100%" style="stop-color:#e88a4a"/>
+    </linearGradient>
+    <linearGradient id="canyonWall2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5d2510"/>
+      <stop offset="50%" style="stop-color:#7a3518"/>
+      <stop offset="100%" style="stop-color:#994520"/>
+    </linearGradient>
+    <linearGradient id="canyonWall3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3d180d"/>
+      <stop offset="50%" style="stop-color:#552212"/>
+      <stop offset="100%" style="stop-color:#6b2d15"/>
+    </linearGradient>
+    <linearGradient id="riverbed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a2a2a"/>
+      <stop offset="50%" style="stop-color:#3d352a"/>
+      <stop offset="100%" style="stop-color:#4a4030"/>
+    </linearGradient>
+    <radialGradient id="sun4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fff5e0"/>
+      <stop offset="50%" style="stop-color:#ffcc66"/>
+      <stop offset="100%" style="stop-color:#ff8800"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="2560" height="1440" fill="url(#sky4)"/>
+
+  <!-- Late afternoon sun -->
+  <circle cx="2300" cy="350" r="150" fill="url(#sun4)" opacity="0.95"/>
+  <circle cx="2300" cy="350" r="200" fill="#ffaa00" opacity="0.3"/>
+
+  <!-- Far canyon rim -->
+  <path d="M0,400 Q400,350 800,380 Q1200,320 1600,360 Q2000,300 2560,340 L2560,500 L0,500 Z" fill="url(#canyonWall3)" opacity="0.6"/>
+
+  <!-- Left canyon wall (catching light) -->
+  <path d="M0,600 Q300,500 600,580 Q900,480 1200,550 Q1500,450 1800,520 Q2100,420 2560,480 L2560,1440 L0,1440 Z" fill="url(#canyonWall1)"/>
+
+  <!-- Right canyon wall (shadowed) -->
+  <path d="M2560,550 Q2200,450 1800,520 Q1400,420 1000,480 Q600,380 200,450 Q-100,380 0,420 L0,1440 L2560,1440 Z" fill="url(#canyonWall2)"/>
+
+  <!-- Inner canyon walls - layered -->
+  <path d="M300,700 Q500,620 800,680 Q1100,600 1400,650 Q1700,580 2000,620 Q2300,550 2560,580 L2560,1440 L300,1440 Z" fill="url(#canyonWall2)" opacity="0.8"/>
+  <path d="M500,800 Q700,720 1000,780 Q1300,700 1600,750 Q1900,680 2200,720 Q2500,650 2560,680 L2560,1440 L500,1440 Z" fill="url(#canyonWall3)" opacity="0.7"/>
+
+  <!-- River bed winding through bottom -->
+  <path d="M100,1300 Q400,1250 700,1280 Q1000,1220 1300,1260 Q1600,1180 1900,1220 Q2200,1150 2400,1180 Q2500,1200 2560,1220 L2560,1440 L100,1440 Z" fill="url(#riverbed)"/>
+
+  <!-- River water glints -->
+  <g fill="#4a6fa5" opacity="0.4">
+    <ellipse cx="600" cy="1270" rx="80" ry="15"/>
+    <ellipse cx="1100" cy="1240" rx="60" ry="12"/>
+    <ellipse cx="1600" cy="1200" rx="90" ry="18"/>
+    <ellipse cx="2100" cy="1180" rx="70" ry="14"/>
+  </g>
+
+  <!-- Canyon wall strata lines (geological layers) -->
+  <g stroke="#aa5533" stroke-width="1" opacity="0.3">
+    <path d="M100,650 Q500,620 900,640 Q1300,610 1700,630 Q2100,600 2500,620"/>
+    <path d="M100,750 Q500,720 900,740 Q1300,710 1700,730 Q2100,700 2500,720"/>
+    <path d="M100,850 Q500,820 900,840 Q1300,810 1700,830 Q2100,800 2500,820"/>
+    <path d="M100,950 Q500,920 900,940 Q1300,910 1700,930 Q2100,900 2500,920"/>
+    <!-- Right wall strata -->
+    <path d="M2400,650 Q2100,620 1700,640 Q1300,610 900,630 Q500,600 100,620"/>
+    <path d="M2400,750 Q2100,720 1700,740 Q1300,710 900,730 Q500,700 100,720"/>
+    <path d="M2400,850 Q2100,820 1700,840 Q1300,810 900,830 Q500,800 100,820"/>
+  </g>
+
+  <!-- Rockfall / scree slopes -->
+  <g fill="#4a2a1a" opacity="0.6">
+    <path d="M0,1100 Q200,1050 400,1100 Q600,1000 800,1050 Q1000,980 1200,1020 L1200,1440 L0,1440 Z"/>
+    <path d="M2560,1100 Q2300,1050 2100,1100 Q1900,1000 1700,1050 Q1500,980 1300,1020 L1300,1440 L2560,1440 Z"/>
+  </g>
+
+  <!-- Foreground boulders -->
+  <g fill="#2a1810">
+    <ellipse cx="150" cy="1320" rx="60" ry="25"/>
+    <ellipse cx="450" cy="1350" rx="45" ry="20"/>
+    <ellipse cx="2100" cy="1300" rx="55" ry="22"/>
+    <ellipse cx="2400" cy="1340" rx="40" ry="18"/>
+  </g>
+
+  <!-- Sun rays hitting canyon wall -->
+  <g stroke="#ffaa44" stroke-width="1" opacity="0.08">
+    <line x1="2300" y1="350" x2="800" y2="800"/>
+    <line x1="2300" y1="350" x2="1000" y2="900"/>
+    <line x1="2300" y1="350" x2="1200" y2="950"/>
+    <line x1="2300" y1="350" x2="1400" y2="1000"/>
+    <line x1="2300" y1="350" x2="1600" y2="1050"/>
+  </g>
+
+  <text x="1280" y="1380" font-family="system-ui, sans-serif" font-size="24" fill="#ffaa66" text-anchor="middle" opacity="0.3">FISH RIVER CANYON • NAMIBIA</text>
+</svg>
